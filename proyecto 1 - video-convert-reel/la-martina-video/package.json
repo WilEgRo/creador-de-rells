@@ -1,0 +1,14 @@
+{
+  "name": "la-martina-video",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Video de marca La Martina renderizado con codigo: cada fotograma es una funcion del tiempo.",
+  "scripts": {
+    "fonts": "node download-fonts.mjs",
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "puppeteer-core": "^25.19.0"
+  }
+}

@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>La Martina - Demo</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:#FAF7F2}
+  #stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:'Outfit',sans-serif;color:#23272A;
+    background:radial-gradient(ellipse at 50% 16%,#FFFDF8 0%,#FAF7F2 46%,#F1E9DD 100%)}
+  .scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;will-change:opacity,transform}
+  .eyebrow{font-size:34px;font-weight:600;letter-spacing:.42em;text-transform:uppercase}
+
+  /* ---- S1 logo ---- */
+  #s1{gap:26px}
+  #emblem{overflow:visible}
+  #logoName{display:flex;font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:152px;line-height:1;color:#C61C24;letter-spacing:-.015em}
+  #tagline{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:600;font-size:64px;line-height:1.1;color:#C28E5C;opacity:0}
+  #underline{height:6px;width:0;opacity:0;border-radius:99px;background:linear-gradient(90deg,rgba(194,142,92,0),#C28E5C 22%,#F6D365 50%,#C28E5C 78%,rgba(194,142,92,0))}
+
+  /* ---- S2 edad ---- */
+  #panelRed{position:absolute;inset:0;z-index:20;transform:translateY(100%);
+    background:radial-gradient(ellipse at 50% -4%,#E8484F 0%,#C61C24 44%,#8E1017 100%)}
+  #s2{z-index:21}
+  #s2 .eyebrow{color:#F6D365}
+  #s2numRow{display:flex;align-items:baseline;gap:26px;margin-top:16px}
+  #s2num{font-size:470px;font-weight:800;line-height:.78;color:#FFE9B8;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  #s2unit{font-size:104px;font-weight:600;color:#FFF4E0}
+  #s2sub{font-size:48px;font-weight:400;color:rgba(255,255,255,.86);letter-spacing:.06em;margin-top:42px;opacity:0}
+  .deco{position:absolute;border:2px dashed rgba(246,211,101,.30);border-radius:50%;will-change:transform}
+
+  /* ---- S3 catalogo ---- */
+  #s3 .eyebrow{color:#C28E5C}
+  #s3bigRow{display:flex;align-items:baseline;gap:28px;margin-top:4px}
+  #s3num{font-size:312px;font-weight:800;line-height:.85;color:#D31920;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  #s3unit{font-size:88px;font-weight:600}
+  #s3sub{font-size:44px;color:#6B7280;margin-top:4px;margin-bottom:60px;opacity:0}
+  #chips{display:flex;flex-direction:column;gap:22px}
+  .chip{display:flex;align-items:center;gap:26px;width:680px;padding:22px 34px 22px 24px;border-radius:999px;
+    background:#fff;border:2px solid #EAE2D6;box-shadow:0 10px 28px rgba(60,40,20,.07);opacity:0;will-change:transform,opacity}
+  .chip .ic{width:86px;height:86px;border-radius:50%;background:#FDECEC;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .chip .ic svg{width:46px;height:46px;stroke:#D31920;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .chip .nm{flex:1;font-size:46px;font-weight:700;text-align:left}
+  .chip .ct{font-size:36px;font-weight:800;color:#B58328;background:#F6EFE3;padding:8px 24px;border-radius:999px;font-variant-numeric:tabular-nums}
+
+  /* ---- S4 cierre ---- */
+  #panelRed2{position:absolute;inset:0;z-index:30;opacity:0;
+    background:radial-gradient(ellipse at 50% 8%,#E8484F 0%,#C61C24 40%,#870E15 100%)}
+  #s4{z-index:31}
+  #ctaBlock,#endBlock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0}
+  #holidayBadge{display:flex;align-items:center;gap:16px;font-size:36px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#F6D365;
+    border:1.5px solid rgba(246,211,101,.45);background:rgba(255,255,255,.07);padding:16px 40px;border-radius:999px;margin-bottom:62px}
+  #ctaTop{font-size:60px;font-weight:500;color:rgba(255,255,255,.92);margin-bottom:40px}
+  #waPill{display:flex;align-items:center;gap:28px;background:#25D366;padding:36px 70px 36px 56px;border-radius:999px;
+    box-shadow:0 24px 70px rgba(37,211,102,.42),inset 0 2px 0 rgba(255,255,255,.35)}
+  #waPill svg{width:82px;height:82px;fill:#fff}
+  #waPill span{font-size:76px;font-weight:800;color:#fff}
+  #ctaSub{font-size:48px;font-weight:600;color:#FFE0A6;letter-spacing:.05em;margin-top:44px}
+  #endName{font-family:'Playfair Display',serif;font-weight:700;font-size:126px;line-height:1.05;color:#FFF9EF;margin-top:38px}
+  #endTag{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:50px;color:#F6D365;margin-top:8px}
+  #endLine{font-size:34px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-top:52px}
+
+  /* ---- nieve ---- */
+  #snow{position:absolute;inset:0;z-index:60;pointer-events:none}
+  .flake{position:absolute;top:0;left:0;border-radius:50%;background:#fff;will-change:transform,opacity}
+  .flake.gold{background:#F6D365}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <section id="s1" class="scene">
+    <svg id="emblem" width="370" height="370" viewBox="0 0 300 300">
+      <circle id="ring" cx="150" cy="150" r="132" fill="none" stroke="#C28E5C" stroke-width="2.5"
+        stroke-linecap="round" stroke-dasharray="829.4" stroke-dashoffset="829.4" transform="rotate(-90 150 150)"/>
+      <g id="hat" style="transform-box:fill-box;transform-origin:50% 50%">
+        <path d="M150 92 C128 92 116 106 118 120 C102 124 95 140 103 154 C92 166 100 186 120 186 L180 186 C200 186 208 166 197 154 C205 140 198 124 182 120 C184 106 172 92 150 92 Z"
+          fill="rgba(246,211,101,.12)" stroke="#C28E5C" stroke-width="5" stroke-linejoin="round"/>
+        <rect x="124" y="186" width="52" height="27" rx="9" fill="rgba(246,211,101,.16)" stroke="#C28E5C" stroke-width="5"/>
+        <path id="heart" d="M150 202 C146 198 139 195 139 190.5 C139 187.5 141.5 185.5 144.5 185.5 C147 185.5 149 186.6 150 188.4 C151 186.6 153 185.5 155.5 185.5 C158.5 185.5 161 187.5 161 190.5 C161 195 154 198 150 202 Z" fill="#D31920" opacity="0"/>
+      </g>
+      <g id="sparkles"></g>
+    </svg>
+    <h1 id="logoName"></h1>
+    <div id="tagline">Amor por la cocina</div>
+    <div id="underline"></div>
+  </section>
+
+  <section id="s2" class="scene">
+    <div class="deco" id="decoA" style="width:760px;height:760px;left:-260px;top:-140px"></div>
+    <div class="deco" id="decoB" style="width:540px;height:540px;right:-180px;bottom:-120px;border-color:rgba(255,255,255,.18)"></div>
+    <div class="eyebrow">Escuela de cocina</div>
+    <div id="s2numRow"><span id="s2num">0</span><span id="s2unit">años</span></div>
+    <div id="s2sub">formando pasión por la cocina</div>
+  </section>
+
+  <section id="s3" class="scene">
+    <div class="eyebrow">Nuestro catálogo</div>
+    <div id="s3bigRow"><span id="s3num">0</span><span id="s3unit">cursos</span></div>
+    <div id="s3sub">en 5 categorías maestras</div>
+    <div id="chips"></div>
+  </section>
+
+  <div id="panelRed"></div>
+
+  <div id="panelRed2"></div>
+  <section id="s4" class="scene">
+    <div id="ctaBlock">
+      <div id="holidayBadge">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#F6D365" stroke-width="1.8" stroke-linecap="round">
+          <path d="M12 2v20M4.5 6.5l15 11M19.5 6.5l-15 11M12 6l-3-3M12 6l3-3M12 18l-3 3M12 18l3 3M6 12l-3-2M6 12l-3 2M18 12l3-2M18 12l3 2"/>
+        </svg>Edición Navideña
+      </div>
+      <div id="ctaTop">Pide tu curso por</div>
+      <div id="waPill">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        <span>WhatsApp</span>
+      </div>
+      <div id="ctaSub">Pedido directo con 1 clic</div>
+    </div>
+    <div id="endBlock">
+      <svg width="150" height="150" viewBox="0 0 300 300">
+        <circle cx="150" cy="150" r="132" fill="none" stroke="#F6D365" stroke-width="2.5" opacity=".75"/>
+        <g fill="none" stroke="#F6D365" stroke-width="5" stroke-linejoin="round">
+          <path d="M150 92 C128 92 116 106 118 120 C102 124 95 140 103 154 C92 166 100 186 120 186 L180 186 C200 186 208 166 197 154 C205 140 198 124 182 120 C184 106 172 92 150 92 Z" fill="rgba(246,211,101,.1)"/>
+          <rect x="124" y="186" width="52" height="27" rx="9" fill="rgba(246,211,101,.14)"/>
+        </g>
+        <path d="M150 202 C146 198 139 195 139 190.5 C139 187.5 141.5 185.5 144.5 185.5 C147 185.5 149 186.6 150 188.4 C151 186.6 153 185.5 155.5 185.5 C158.5 185.5 161 187.5 161 190.5 C161 195 154 198 150 202 Z" fill="#F6D365"/>
+      </svg>
+      <div id="endName">La Martina</div>
+      <div id="endTag">Amor por la cocina</div>
+      <div id="endLine">Catálogo oficial de cursos</div>
+    </div>
+  </section>
+
+  <div id="snow"></div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const W = 1080, H = 1920, DURATION = 12.4;
+const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+const seg = (t, a, b) => clamp01((t - a) / (b - a));
+const lerp = (a, b, p) => a + (b - a) * p;
+const easeOutCubic = (p) => 1 - Math.pow(1 - p, 3);
+const easeInOutCubic = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+const easeOutBack = (p, s = 1.7) => 1 + (s + 1) * Math.pow(p - 1, 3) + s * Math.pow(p - 1, 2);
+const fadeIn = (t, a, b) => easeOutCubic(seg(t, a, b));
+const fadeOut = (t, a, b) => 1 - easeOutCubic(seg(t, a, b));
+
+const s1 = $('s1'), ring = $('ring'), hat = $('hat'), heart = $('heart');
+const logoName = $('logoName'), tagline = $('tagline'), underline = $('underline');
+const panelRed = $('panelRed'), s2 = $('s2'), s2num = $('s2num'), s2sub = $('s2sub');
+const decoA = $('decoA'), decoB = $('decoB');
+const s3 = $('s3'), s3num = $('s3num'), s3sub = $('s3sub');
+const panelRed2 = $('panelRed2'), s4 = $('s4'), ctaBlock = $('ctaBlock'), endBlock = $('endBlock');
+const snowEl = $('snow'), sparklesEl = $('sparkles');
+
+// Letras del nombre, animadas una a una
+const letters = [];
+[...'La Martina'].forEach((ch) => {
+  const sp = document.createElement('span');
+  sp.textContent = ch === ' ' ? '\u00A0' : ch;
+  sp.style.display = 'inline-block';
+  sp.style.opacity = '0';
+  sp.style.willChange = 'transform,opacity';
+  logoName.appendChild(sp);
+  letters.push(sp);
+});
+
+// Iconos de las categorias (trazo fino, estilo linea)
+const ICONS = {
+  utensils: '<svg viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>',
+  bread: '<svg viewBox="0 0 24 24"><path d="M6 11c0-3.3 2.7-6 6-6s6 2.7 6 6v7a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-7Z"/><path d="M9 12l6 5M15 12l-6 5"/></svg>',
+  cookie: '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5Z"/><path d="M8.5 10h.01M13.5 12.5h.01M10 15h.01M15.5 9h.01M15 15.5h.01"/></svg>',
+  cake: '<svg viewBox="0 0 24 24"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.7-1 2-1 2 1 2 1 .7 1 2 1 2-1 2-1 .7-1 2-1 2 1 2 1 .7 1 2 1 2-1 2-1"/><path d="M2 21h20"/><path d="M7 8v3M12 8v3M17 8v3"/><path d="M7 4h.01M12 4h.01M17 4h.01"/></svg>',
+  heart: '<svg viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.3 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.2 1.5 4 3 5.5l7 7Z"/><path d="M3.5 12h4l1.5-3 3 6 1.6-3H19"/></svg>',
+};
+
+const cats = [
+  { n: 'Comidas', c: 29, ic: ICONS.utensils },
+  { n: 'Panadería', c: 23, ic: ICONS.bread },
+  { n: 'Pastelería', c: 63, ic: ICONS.cookie },
+  { n: 'Tortas', c: 28, ic: ICONS.cake },
+  { n: 'Saludables', c: 32, ic: ICONS.heart },
+];
+const chipsWrap = $('chips');
+const chips = cats.map((c) => {
+  const d = document.createElement('div');
+  d.className = 'chip';
+  d.innerHTML = `<span class="ic">${c.ic}</span><span class="nm">${c.n}</span><span class="ct">${c.c}</span>`;
+  chipsWrap.appendChild(d);
+  return d;
+});
+
+// Destellos alrededor del emblema
+const sparks = [];
+for (let i = 0; i < 10; i++) {
+  const a = (i / 10) * Math.PI * 2 + 0.4;
+  const r = 150 + (i % 3) * 10;
+  const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+  c.setAttribute('cx', 150 + Math.cos(a) * r);
+  c.setAttribute('cy', 150 + Math.sin(a) * r);
+  c.setAttribute('r', i % 2 ? 2.6 : 4.2);
+  c.setAttribute('fill', '#F6D365');
+  c.style.opacity = '0';
+  sparklesEl.appendChild(c);
+  sparks.push(c);
+}
+
+// Nieve determinista (posiciones y velocidades fijas)
+const fract = (v) => v - Math.floor(v);
+const hash = (i) => fract(Math.sin(i * 127.1 + 311.7) * 43758.5453);
+const flakes = [];
+for (let i = 0; i < 46; i++) {
+  const el = document.createElement('div');
+  const gold = i % 6 === 0;
+  el.className = 'flake' + (gold ? ' gold' : '');
+  const sz = 2.4 + hash(i * 3 + 9) * 5.2;
+  el.style.width = sz + 'px';
+  el.style.height = sz + 'px';
+  snowEl.appendChild(el);
+  flakes.push({
+    el,
+    x: hash(i + 1) * W,
+    y0: hash(i + 21) * H,
+    sp: 36 + hash(i + 31) * 80,
+    phase: hash(i + 41) * 6.283,
+    sway: 16 + hash(i + 51) * 48,
+    base: 0.14 + hash(i + 61) * 0.34,
+  });
+}
+
+const RINGC = 2 * Math.PI * 132;
+
+function seek(t) {
+  t = Math.max(0, Math.min(DURATION, t));
+
+  // ---------- S1 LOGO ----------
+  const s1Out = fadeOut(t, 2.95, 3.35);
+  s1.style.opacity = String(fadeIn(t, 0, 0.25) * s1Out);
+  s1.style.transform = `translateY(${-36 * seg(t, 2.9, 3.4)}px)`;
+  const rp = easeInOutCubic(seg(t, 0.12, 1.2));
+  ring.style.strokeDashoffset = String(RINGC * (1 - rp));
+  const hp = easeOutBack(seg(t, 0.5, 1.1));
+  hat.style.opacity = String(fadeIn(t, 0.45, 0.85) * s1Out);
+  hat.style.transform = `scale(${0.55 + 0.45 * hp})`;
+  heart.style.opacity = String(fadeIn(t, 1.25, 1.6));
+  letters.forEach((el, i) => {
+    const p = easeOutCubic(seg(t, 0.95 + i * 0.05, 1.55 + i * 0.05));
+    el.style.opacity = String(p);
+    el.style.transform = `translateY(${(1 - p) * 66}px)`;
+  });
+  const tp = easeOutCubic(seg(t, 1.85, 2.45));
+  tagline.style.opacity = String(tp);
+  tagline.style.transform = `translateY(${(1 - tp) * 26}px)`;
+  tagline.style.letterSpacing = `${lerp(0.3, 0.03, tp)}em`;
+  const up = easeInOutCubic(seg(t, 2.0, 2.6));
+  underline.style.width = `${up * 380}px`;
+  underline.style.opacity = String(up);
+  sparks.forEach((c, i) => {
+    c.style.opacity = String((0.45 + 0.55 * Math.sin(t * 2.6 + i * 1.7)) * fadeIn(t, 0.9, 1.6) * s1Out);
+  });
+
+  // ---------- S2 EDAD ----------
+  const pin = easeInOutCubic(seg(t, 3.12, 3.72));
+  const pout = easeInOutCubic(seg(t, 6.05, 6.6));
+  panelRed.style.transform = `translateY(${(1 - pin) * 100 - 100 * pout}%)`;
+  const s2op = fadeIn(t, 3.72, 4.06) * fadeOut(t, 5.8, 6.12);
+  s2.style.opacity = String(s2op);
+  s2.style.transform = `translateY(${-pout * 260}px)`;
+  const n2 = Math.round(easeOutCubic(seg(t, 3.95, 4.7)) * 9);
+  if (s2num.textContent !== String(n2)) s2num.textContent = String(n2);
+  const s2subP = fadeIn(t, 4.45, 4.85);
+  s2sub.style.opacity = String(s2subP);
+  s2sub.style.transform = `translateY(${(1 - s2subP) * 30}px)`;
+  decoA.style.transform = `rotate(${t * 7}deg)`;
+  decoB.style.transform = `rotate(${-t * 5}deg)`;
+
+  // ---------- S3 CATALOGO ----------
+  const s3in = fadeIn(t, 6.6, 7.02);
+  const s3out = fadeOut(t, 8.92, 9.26);
+  s3.style.opacity = String(s3in * s3out);
+  s3.style.transform = `translateY(${(1 - easeOutCubic(seg(t, 6.6, 7.2))) * 60}px)`;
+  const n3 = Math.round(easeOutCubic(seg(t, 6.82, 7.9)) * 183);
+  if (s3num.textContent !== String(n3)) s3num.textContent = String(n3);
+  const s3subP = fadeIn(t, 7.25, 7.65);
+  s3sub.style.opacity = String(s3subP);
+  s3sub.style.transform = `translateY(${(1 - s3subP) * 26}px)`;
+  chips.forEach((el, i) => {
+    const p = seg(t, 7.05 + i * 0.14, 7.6 + i * 0.14);
+    const e = easeOutBack(p);
+    el.style.opacity = String(easeOutCubic(p));
+    el.style.transform = `translateY(${(1 - e) * 58}px)`;
+  });
+
+  // ---------- S4 CIERRE ----------
+  const s4in = easeInOutCubic(seg(t, 9.24, 9.72));
+  panelRed2.style.opacity = String(s4in);
+  s4.style.opacity = String(s4in);
+  const ctaOp = fadeIn(t, 9.66, 10.02) * fadeOut(t, 10.5, 10.82);
+  ctaBlock.style.opacity = String(ctaOp);
+  ctaBlock.style.transform = `translateY(${(1 - easeOutCubic(seg(t, 9.66, 10.2))) * 40}px) scale(${1 + 0.03 * seg(t, 9.66, 10.3)})`;
+  const endOp = fadeIn(t, 10.82, 11.3);
+  endBlock.style.opacity = String(endOp);
+  endBlock.style.transform = `translateY(${(1 - easeOutCubic(seg(t, 10.82, 11.35))) * 46}px)`;
+
+  // ---------- NIEVE ----------
+  for (const f of flakes) {
+    const y = ((f.y0 + f.sp * t) % (H + 60)) - 30;
+    const x = f.x + Math.sin(t * 0.55 + f.phase) * f.sway;
+    f.el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
+    f.el.style.opacity = String((f.base * (0.7 + 0.3 * Math.sin(t * 1.2 + f.phase))).toFixed(3));
+  }
+}
+
+window.seek = seek;
+window.DURATION = DURATION;
+seek(0);
+
+const q = new URLSearchParams(location.search);
+if (q.has('t')) seek(parseFloat(q.get('t')));
+</script>
+</body>
+</html>
