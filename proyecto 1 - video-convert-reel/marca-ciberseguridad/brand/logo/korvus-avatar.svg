@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="KORVUS">
-<rect width="1024" height="1024" fill="#0A0C10"/>
-<defs><symbol id="crow" viewBox="35 6.5 240 240"><defs><mask id="crowCut" maskUnits="userSpaceOnUse" x="35" y="6.5" width="240" height="240"><path d="M98 198 C99 186 100 160 98 136 C94 124 92 114 94 104 C90 84 98 64 114 54 C126 46 144 46 156 54 C164 59 168 66 170 72 C182 80 196 90 206 98 C210 101 212 108 208 112 C205 112 202 110 198 108 C188 109 175 111 164 112 C158 113 155 117 154 122 C150 134 148 158 146 182 C146 190 148 195 150 198 Z" fill="#fff"/><path d="M126 78 L160 84 L162 94 L136 88 Z" fill="#000"/></mask></defs><path d="M98 198 C99 186 100 160 98 136 C94 124 92 114 94 104 C90 84 98 64 114 54 C126 46 144 46 156 54 C164 59 168 66 170 72 C182 80 196 90 206 98 C210 101 212 108 208 112 C205 112 202 110 198 108 C188 109 175 111 164 112 C158 113 155 117 154 122 C150 134 148 158 146 182 C146 190 148 195 150 198 Z" fill="#EFE9DC" mask="url(#crowCut)"/><circle cx="150" cy="96" r="6.2" fill="#C9A45C"/></symbol></defs>
-<use href="#crow" x="49" y="49" width="960" height="960"/>
-</svg>

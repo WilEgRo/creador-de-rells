@@ -1,7 +1,0 @@
-{
-  "name": "plantilla-video",
-  "private": true,
-  "dependencies": {
-    "puppeteer-core": "^25.19.0"
-  }
-}
