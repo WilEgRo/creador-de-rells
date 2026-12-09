@@ -1,4 +1,4 @@
-# Plantilla de video vertical — KORVUS
+# Plantilla de video vertical — La Martina
 
 Carpeta base para crear un video nuevo sin volver a montar el pipeline.
 Copia esta carpeta, cambia los textos y ejecuta un solo comando.
@@ -27,7 +27,7 @@ una sola vez en `core/`. No lo copies: el shim `make.mjs` lo encuentra solo.
 1. **Copia la carpeta** con un nombre nuevo, por ejemplo (desde la raíz del repo):
 
    ```powershell
-   Copy-Item -Recurse templates\video-base videos\korvus\03-mi-tema
+   Copy-Item -Recurse templates\video-base videos\la-martina\01-mi-tema
    ```
 
 2. **Instala las dependencias** (una sola vez, en la raíz del repo):
@@ -65,8 +65,7 @@ una sola vez en `core/`. No lo copies: el shim `make.mjs` lo encuentra solo.
 - La duración real sale de `analysis.json`; nunca la escribas a mano.
 - La marca es un asset de entrada: el logo se reemplaza en `comp.html`, no se rediseña aquí.
 - `frames\` es temporal; `make.mjs` lo borra al terminar (usa `--keep-frames` para conservarlo).
-- Paleta KORVUS: tinta `#0A0C10`, hueso `#EFE9DC`, latón `#C9A45C`, petróleo `#2E8C86`,
-  óxido `#B5482F`. Para La Martina usa su propia identidad (marfil/crema + dorado).
+- Paleta La Martina: marfil/crema + dorado, tema día; carbón cálido, tema noche.
 
 ---
 

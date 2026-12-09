@@ -17,8 +17,7 @@ node make.mjs
 ## Reglas
 
 - Un video = una carpeta: `videos/la-martina/<nn>-<tema>/`.
-- La marca es la de `brands/la-martina/` (marfil/crema + dorado). No usar la
-  paleta oscura de KORVUS.
+- La marca es la de `brands/la-martina/` (marfil/crema + dorado).
 - Las recetas y los cursos necesitan imagen real de la comida (fotos o video
   de los platos). La plantilla de texto sirve para tips, historia y anuncios
   de cursos; para recetas hay que integrar foto/video real como capa de fondo

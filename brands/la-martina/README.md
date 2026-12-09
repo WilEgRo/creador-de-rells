@@ -4,18 +4,15 @@ Canal de La Martina: escuela de cocina y repostería. Contenido: cursos de
 cocina, tips, recetas e historia de la cocina, en formato reel vertical para
 YouTube Shorts, Facebook Reels y TikTok.
 
-## Identidad (no usar la paleta KORVUS)
+## Identidad
 
 - **Tema día:** marfil/crema con acentos dorados, limpio y editorial.
 - **Tema noche:** carbón cálido sofisticado.
-- **No usar:** la paleta oscura de KORVUS (tinta `#0A0C10`, latón, petróleo,
-  óxido) ni su tipografía de marca. KORVUS es el canal de ciberseguridad;
-  La Martina tiene su propia identidad, la misma de La Martina Platform.
+- La identidad es la misma de La Martina Platform.
 
 ## Pendiente
 
-Crear aquí el pack de marca de La Martina para video, equivalente a
-`brands/korvus/`:
+Crear aquí el pack de marca de La Martina para video:
 
 - `brand/logo/` — logo en SVG + PNG, hoja de contactos.
 - `fonts/` — fuentes locales en woff2 con su `@font-face`.

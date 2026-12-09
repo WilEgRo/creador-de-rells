@@ -7,8 +7,8 @@ listo para publicar, con identidad visual y sonora fija.
 La especificación técnica completa está en
 [`docs/PROMPT-FABRICA-VIDEOS.md`](docs/PROMPT-FABRICA-VIDEOS.md).
 
-- **Canales:** primero La Martina (cursos de cocina, tips, recetas, historia de
-  la cocina); después KORVUS, el canal personal de ciberseguridad.
+- **Canal:** solo La Martina (cursos de cocina, tips, recetas, historia de
+  la cocina). El canal KORVUS se eliminó.
 - **Regla de oro:** un video = una carpeta. Nunca se mezclan dos videos.
 - **Pipeline:** HTML/CSS con `seek(t)` → Chrome headless + Puppeteer →
   faster-whisper → FFmpeg con `h264_amf` (GPU AMD) a −14 LUFS.
@@ -24,26 +24,19 @@ creador-de-rells/
     render-audio.mjs                    <- captura de fotogramas en paralelo
     analyze.py                          <- Whisper + envolvente -> analysis.json
     music-bed.py                        <- cama sonora genérica (drone ambiental)
-  brands/korvus/                        <- marca KORVUS (ciberseguridad)
-    brand/  fonts/  bumper/  tools/     <- logo, fuentes, intro/outro, utilidades
-    music-bed.py                        <- copia de referencia de la cama genérica
   brands/la-martina/                    <- marca La Martina (marfil/crema + dorado)
   templates/video-base/                 <- base para un video nuevo
     comp.html  guion.yaml  fonts/  preview/  LEEME.md  make.mjs (shim)
-  videos/korvus/01-ciberseguridad/      <- video 01: 25,73 s (cama signature propia)
-  videos/korvus/02-phishing/            <- video 02: 44,97 s
   videos/la-martina/                    <- aquí van los videos de La Martina
   archive/                              <- no forma parte del pipeline
     agentes-demo/                       <- demo de orquestación de agentes en Python
     la-martina-video-viejo/             <- proyecto anterior de video, como referencia
-    experimentos-korvus/                <- pruebas crow v2-v15, eye, debug
 ```
 
 Cada carpeta de video tiene un `make.mjs` fino (shim) que delega en
 `core/make.mjs`. El pipeline no se copia por video: si cambia `core/`, cambia
 para todos. La cama sonora se resuelve así: si el video tiene su propio
-`music-bed.py` se usa ese (el video 01 de KORVUS tiene su cama signature);
-si no, se usa la genérica de `core/`.
+`music-bed.py` se usa ese; si no, se usa la genérica de `core/`.
 
 ## Cómo se hace un video (Windows)
 
@@ -53,7 +46,7 @@ cd <ruta-del-repo>
 npm install
 
 # 2. Crear la carpeta del video desde la plantilla
-Copy-Item -Recurse templates\video-base videos\korvus\03-mi-tema
+Copy-Item -Recurse templates\video-base videos\la-martina\01-mi-tema
 
 # 3. Poner la voz como audio.wav (48 kHz, mono). Si viene en M4A/MP3:
 ffmpeg -i narracion.m4a -ar 48000 -ac 1 audio.wav
@@ -61,7 +54,7 @@ ffmpeg -i narracion.m4a -ar 48000 -ac 1 audio.wav
 # 4. Editar comp.html (escenas y textos) y guion.yaml (salida, escenas)
 
 # 5. Validar y renderizar (desde la carpeta del video)
-cd videos\korvus\03-mi-tema
+cd videos\la-martina\01-mi-tema
 node make.mjs --dry-run
 node make.mjs
 ```
@@ -76,25 +69,19 @@ Opciones útiles: `--skip-analyze`, `--force-analyze`, `--skip-music`,
 
 ## Convenciones
 
-- **Carpetas de video:** `videos/<canal>/<nn>-<tema>/`, por ejemplo
-  `videos/korvus/03-phishing-avanzado/`.
+- **Carpetas de video:** `videos/la-martina/<nn>-<tema>/`, por ejemplo
+  `videos/la-martina/01-mi-tema/`.
 - **Versiones de salida:** `<tema>-v1.mp4`, `<tema>-v2.mp4`. Nunca sobrescribir.
 - **Frames:** `frames/` es temporal. Se borra después de codificar.
 - **Audio:** `audio.wav` (voz, fuente), `music.wav` (cama, generada, no se
   sube a git), `mix_norm.wav` (mezcla final, generada, no se sube a git).
-- **Marca:** no se edita dentro de un video. Se cambia en `brands/<canal>/` y
-  se propaga a todos sus videos. La paleta oscura de KORVUS no se usa para
-  La Martina.
+- **Marca:** no se edita dentro de un video. Se cambia en `brands/la-martina/` y
+  se propaga a todos sus videos. Paleta: marfil/crema + dorado.
 
 ## Videos hechos
 
-- `videos/korvus/01-ciberseguridad/` — 1080 × 1920, 30 fps, H.264 AMF,
-  25,73 s, audio AAC 192 kbps a −14 LUFS. Salida: `Ciberseguridad-v4.mp4`.
-- `videos/korvus/02-phishing/` — 1080 × 1920, 30 fps, H.264 AMF, 44,97 s,
-  audio AAC 192 kbps a −14 LUFS. Salida: `Phishing-v1.mp4`.
-
-Pendiente en ambos: insertar el logo definitivo y añadir intro/outro de 3 s
-(`brands/korvus/bumper/`).
+Ninguno todavía en la estructura nueva. Los videos de KORVUS se eliminaron;
+quedaron en el historial de git. El primer video será de La Martina.
 
 ## Requisitos
 
