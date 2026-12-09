@@ -265,7 +265,7 @@ $moves = @(
     @('proyecto 2 - phishing/video-01-phishing/preview/final-04.png', 'videos/korvus/02-phishing/preview/final-04.png'),
     @('proyecto 2 - phishing/video-01-phishing/preview/final-05.png', 'videos/korvus/02-phishing/preview/final-05.png'),
     @('proyecto 2 - phishing/video-01-phishing/preview/final-06.png', 'videos/korvus/02-phishing/preview/final-06.png'),
-    @('proyecto 2 - phishing/video-01-phishing/preview/final-07.png', 'videos/korvus/02-phishing/preview/final-07.png'),
+    @('proyecto 2 - phishing/video-01-phishing/preview/final-07.png', 'videos/korvus/02-phishing/preview/final-07.png')
 )
 
 $deletions = @(
@@ -670,7 +670,7 @@ $deletions = @(
     'proyecto 2 - phishing/video-01-phishing/music.wav',
     'proyecto 2 - phishing/video-01-phishing/package-lock.json',
     'proyecto 2 - phishing/video-01-phishing/package.json',
-    'proyecto 2 - phishing/video-01-phishing/render-audio.mjs',
+    'proyecto 2 - phishing/video-01-phishing/render-audio.mjs'
 )
 
 
