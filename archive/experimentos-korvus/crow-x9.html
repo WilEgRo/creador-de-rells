@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts/brand-fonts.css">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{width:1400px;background:#0A0C10;color:#EFE9DC;font-family:'JetBrains Mono',monospace}
+  .sec{padding:30px 40px;border-bottom:1px solid rgba(239,233,220,.12)}
+  .ttl{font-size:11px;letter-spacing:.22em;text-transform:uppercase;opacity:.55;margin-bottom:22px}
+  .row{display:flex;gap:44px;align-items:flex-end}
+  .cell{text-align:center}
+  .cell span{display:block;font-size:10px;letter-spacing:.12em;opacity:.5;margin-top:10px}
+  .sym{color:#EFE9DC}
+  .eye{fill:#C9A45C}
+</style></head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="x1" viewBox="35 6.5 240 240">
+    <path d="M104 208 C102 184 100 158 98 136 C94 124 92 114 94 104 C90 84 98 64 114 54 C126 46 142 46 154 52 C162 56 166 62 168 68 C180 76 198 88 210 96 C214 99 215 103 212 106 C210 108 207 109 204 109 C192 110 178 110 166 110 C160 111 156 116 154 122 C150 134 148 158 146 182 C145 192 144 200 144 208 Z" fill="currentColor"/>
+    <path d="M126 78 L160 84 L162 94 L136 88 Z" fill="#0A0C10"/>
+    <circle class="eye" cx="150" cy="96" r="6.2"/>
+  </symbol>
+
+  <symbol id="x6" viewBox="35 6.5 240 240">
+    <path d="M104 208 C102 184 100 158 98 136 C94 124 92 114 94 104 C90 84 98 64 114 54 C126 46 144 46 156 54 C164 59 168 66 170 72 C182 80 196 90 206 98 C210 101 211 106 208 109 C206 111 203 111 200 110 C190 110 176 111 164 112 C158 113 155 117 154 122 C150 134 148 158 146 182 C145 192 144 200 144 208 Z" fill="currentColor"/>
+    <path d="M126 78 L160 84 L162 94 L136 88 Z" fill="#0A0C10"/>
+    <circle class="eye" cx="150" cy="96" r="6.2"/>
+  </symbol>
+
+  <symbol id="x9" viewBox="35 6.5 240 240">
+    <path d="M98 198 C99 186 100 160 98 136 C94 124 92 114 94 104 C90 84 98 64 114 54 C126 46 144 46 156 54 C164 59 168 66 170 72 C182 80 196 90 206 98 C210 101 212 108 208 112 C205 112 202 110 198 108 C188 109 175 111 164 112 C158 113 155 117 154 122 C150 134 148 158 146 182 C146 190 148 195 150 198 Z" fill="currentColor"/>
+    <path d="M126 78 L160 84 L162 94 L136 88 Z" fill="#0A0C10"/>
+    <circle class="eye" cx="150" cy="96" r="6.2"/>
+  </symbol>
+</svg>
+
+<div class="sec">
+  <div class="ttl">X1 · actual · 360 / 96 / 48 / 24</div>
+  <div class="row">
+    <div class="cell"><svg class="sym" style="width:360px;height:360px"><use href="#x1"/></svg><span>360</span></div>
+    <div class="cell"><svg class="sym" style="width:96px;height:96px"><use href="#x1"/></svg><span>96</span></div>
+    <div class="cell"><svg class="sym" style="width:48px;height:48px"><use href="#x1"/></svg><span>48</span></div>
+    <div class="cell"><svg class="sym" style="width:24px;height:24px"><use href="#x1"/></svg><span>24</span></div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="ttl">X6 · pico corto + gancho · 360 / 96 / 48 / 24</div>
+  <div class="row">
+    <div class="cell"><svg class="sym" style="width:360px;height:360px"><use href="#x6"/></svg><span>360</span></div>
+    <div class="cell"><svg class="sym" style="width:96px;height:96px"><use href="#x6"/></svg><span>96</span></div>
+    <div class="cell"><svg class="sym" style="width:48px;height:48px"><use href="#x6"/></svg><span>48</span></div>
+    <div class="cell"><svg class="sym" style="width:24px;height:24px"><use href="#x6"/></svg><span>24</span></div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="ttl">X9 · X6 + cuello 198 + gancho marcado · 360 / 96 / 48 / 24</div>
+  <div class="row">
+    <div class="cell"><svg class="sym" style="width:360px;height:360px"><use href="#x9"/></svg><span>360</span></div>
+    <div class="cell"><svg class="sym" style="width:96px;height:96px"><use href="#x9"/></svg><span>96</span></div>
+    <div class="cell"><svg class="sym" style="width:48px;height:48px"><use href="#x9"/></svg><span>48</span></div>
+    <div class="cell"><svg class="sym" style="width:24px;height:24px"><use href="#x9"/></svg><span>24</span></div>
+  </div>
+</div>
+
+</body></html>
