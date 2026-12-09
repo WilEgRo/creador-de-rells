@@ -1,0 +1,56 @@
+# Manifiesto de produccion — La Martina, video 01: Presentación.
+# Video de prueba, unos 30 s. La duracion real sale de analysis.json.
+
+id: la-martina-01-presentacion
+titulo: La Martina — Presentación (Amor por la Cocina)
+salida: La-Martina-Presentacion-v1.mp4
+
+video:
+  fps: 30
+  ancho: 1080
+  alto: 1920
+
+render:
+  workers: 3
+  chrome: C:\Program Files\Google\Chrome\Application\chrome.exe
+
+audio:
+  voz: audio.wav
+  musica: music.wav
+  mezcla: mix_norm.wav
+  volumen_musica: 0.16
+  loudness: -14
+  true_peak: -1
+  lra: 11
+
+encode:
+  codec: h264_amf
+  calidad_qvbr: 24
+  gop: 60
+  audio_bitrate: 192k
+
+# Narración (unos 30 s):
+# ¿Te gusta la cocina? En La Martina, la cocina es amor.
+# Somos una escuela de cocina y repostería en Santa Cruz,
+# donde aprendes desde cero, paso a paso.
+# Cursos de cocina, repostería, tips y recetas
+# para que cocines como un profesional, en tu casa.
+# Y lo mejor: lo haces a tu ritmo, desde donde estés.
+# La Martina. Amor por la cocina. Síguenos y aprende con nosotros.
+
+escenas:
+  - inicio: 0
+    fin: 5
+    nota: Gancho — ¿Te gusta la cocina?
+  - inicio: 5
+    fin: 12
+    nota: Qué es La Martina
+  - inicio: 12
+    fin: 20
+    nota: Qué aprendes — cursos, repostería, tips, recetas
+  - inicio: 20
+    fin: 26
+    nota: A tu ritmo, desde donde estés
+  - inicio: 26
+    fin: 30
+    nota: Cierre — La Martina, Amor por la Cocina
