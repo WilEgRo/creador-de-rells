@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts/brand-fonts.css">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{width:1400px;background:#0A0C10;color:#EFE9DC;font-family:'JetBrains Mono',monospace}
+  .sec{padding:26px 40px;border-bottom:1px solid rgba(239,233,220,.10)}
+  .ttl{font-size:11px;letter-spacing:.22em;text-transform:uppercase;opacity:.55;margin-bottom:20px}
+  .row{display:flex;gap:40px;align-items:flex-end}
+  .cell{text-align:center}
+  .cell span{display:block;font-size:10px;letter-spacing:.12em;opacity:.5;margin-top:8px}
+  .sym{color:#EFE9DC}
+  .eye{fill:#C9A45C}
+</style></head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="l" viewBox="90 55 145 115">
+    <path d="M102 156 C104 142 106 126 110 112 C114 98 122 86 134 78 C144 72 156 72 166 78 C172 82 175 87 176 92 C188 96 200 101 211 107 C216 110 218 115 217 119 C216 123 212 124 208 122 C200 118 193 115 186 114 C181 113 177 116 175 121 C171 129 168 136 166 143 C165 148 164 152 163 156 Z" fill="currentColor"/>
+    <path d="M148 85 L174 91 L175 100 L154 94 Z" fill="#0A0C10"/>
+    <circle class="eye" cx="162" cy="100" r="5.4"/>
+  </symbol>
+
+  <symbol id="m" viewBox="90 55 145 120">
+    <path d="M100 168 C103 150 106 130 110 112 C114 98 122 86 134 78 C144 72 156 72 166 78 C172 82 175 87 176 92 C188 96 200 101 211 107 C216 110 218 115 217 119 C216 123 212 124 208 122 C200 118 193 115 186 114 C181 113 177 116 175 121 C171 129 168 136 166 143 C165 148 164 150 163 152 Z" fill="currentColor"/>
+    <path d="M148 85 L174 91 L175 100 L154 94 Z" fill="#0A0C10"/>
+    <circle class="eye" cx="162" cy="100" r="5.4"/>
+  </symbol>
+
+  <symbol id="n" viewBox="90 55 145 120">
+    <path d="M100 168 C103 150 106 130 110 112 C112 104 115 96 119 90 L113 85 L121 81 C128 77 136 75 144 75 C152 73 161 74 168 80 C173 84 175 88 176 92 C188 96 200 101 211 107 C216 110 218 115 217 119 C216 123 212 124 208 122 C200 118 193 115 186 114 C181 113 177 116 175 121 C171 129 168 136 166 143 C165 148 164 150 163 152 Z" fill="currentColor"/>
+    <path d="M148 85 L174 91 L175 100 L154 94 Z" fill="#0A0C10"/>
+    <circle class="eye" cx="162" cy="100" r="5.4"/>
+  </symbol>
+
+  <symbol id="o" viewBox="90 55 145 120">
+    <path d="M100 168 C103 150 106 130 110 112 C114 98 122 86 134 78 C144 72 156 72 166 78 C172 82 175 87 176 92 C187 96 198 101 207 107 C212 110 214 115 213 119 C212 123 208 124 204 122 C197 118 191 115 185 114 C180 113 177 116 175 121 C171 129 168 136 166 143 C165 148 164 150 163 152 Z" fill="currentColor"/>
+    <path d="M148 85 L174 91 L175 100 L154 94 Z" fill="#0A0C10"/>
+    <circle class="eye" cx="162" cy="100" r="5.4"/>
+  </symbol>
+</svg>
+
+<div class="sec">
+  <div class="ttl">L · cabeza sola, corte recto · 360 / 96 / 48</div>
+  <div class="row">
+    <div class="cell"><svg class="sym" style="width:360px;height:360px"><use href="#l"/></svg><span>360</span></div>
+    <div class="cell"><svg class="sym" style="width:96px;height:96px"><use href="#l"/></svg><span>96</span></div>
+    <div class="cell"><svg class="sym" style="width:48px;height:48px"><use href="#l"/></svg><span>48</span></div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="ttl">M · cabeza sola, corte diagonal · 360 / 96 / 48</div>
+  <div class="row">
+    <div class="cell"><svg class="sym" style="width:360px;height:360px"><use href="#m"/></svg><span>360</span></div>
+    <div class="cell"><svg class="sym" style="width:96px;height:96px"><use href="#m"/></svg><span>96</span></div>
+    <div class="cell"><svg class="sym" style="width:48px;height:48px"><use href="#m"/></svg><span>48</span></div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="ttl">N · M + muesca de nuca · 360 / 96 / 48</div>
+  <div class="row">
+    <div class="cell"><svg class="sym" style="width:360px;height:360px"><use href="#n"/></svg><span>360</span></div>
+    <div class="cell"><svg class="sym" style="width:96px;height:96px"><use href="#n"/></svg><span>96</span></div>
+    <div class="cell"><svg class="sym" style="width:48px;height:48px"><use href="#n"/></svg><span>48</span></div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="ttl">O · pico más corto · 360 / 96 / 48</div>
+  <div class="row">
+    <div class="cell"><svg class="sym" style="width:360px;height:360px"><use href="#o"/></svg><span>360</span></div>
+    <div class="cell"><svg class="sym" style="width:96px;height:96px"><use href="#o"/></svg><span>96</span></div>
+    <div class="cell"><svg class="sym" style="width:48px;height:48px"><use href="#o"/></svg><span>48</span></div>
+  </div>
+</div>
+
+</body></html>

@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Phishing y suplantación — KORVUS</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="fonts/brand-fonts.css">
+<style>
+  :root{
+    --tinta:#0A0C10; --hueso:#EFE9DC; --laton:#C9A45C;
+    --petroleo:#2E8C86; --oxido:#B5482F;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:var(--tinta)}
+  #stage{position:relative;width:1080px;height:1920px;overflow:hidden;
+    font-family:'Outfit',sans-serif;color:var(--hueso);
+    background:radial-gradient(ellipse at 50% 36%,#12161F 0%,#0A0C10 60%,#07080B 100%)}
+
+  #bgGrid{position:absolute;inset:-80px 0;z-index:0;opacity:.55;will-change:transform;
+    background-image:linear-gradient(rgba(201,164,92,.06) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(201,164,92,.06) 1px,transparent 1px);
+    background-size:72px 72px}
+  #glow{position:absolute;left:50%;top:40%;width:1200px;height:1200px;
+    transform:translate(-50%,-50%);z-index:0;pointer-events:none;
+    background:radial-gradient(circle,rgba(46,140,134,.18),rgba(46,140,134,0) 62%)}
+  #vignette{position:absolute;inset:0;z-index:20;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 42%,rgba(3,4,6,.72) 100%)}
+
+  #brandmark{position:absolute;top:92px;left:0;width:100%;text-align:center;z-index:15;
+    font-family:'JetBrains Mono',monospace;font-size:25px;font-weight:700;
+    letter-spacing:.42em;color:var(--laton);text-transform:uppercase}
+
+  .scene{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;padding:0 84px;opacity:0;
+    will-change:opacity,transform}
+  .kicker{font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:600;
+    letter-spacing:.3em;text-transform:uppercase;color:var(--laton);margin-bottom:32px;text-align:center}
+  .title{font-family:'Playfair Display',serif;font-weight:800;font-size:92px;
+    line-height:1.03;text-align:center;letter-spacing:-.01em}
+  .title .accent{color:var(--laton)}
+  .body{font-size:38px;line-height:1.36;font-weight:300;text-align:center;
+    margin-top:30px;max-width:880px;color:rgba(239,233,220,.76)}
+  .body b{font-weight:600;color:var(--hueso)}
+
+  /* ---- S0 ---- */
+  #shieldCrack{width:150px;height:168px;margin-bottom:34px;opacity:0}
+
+  /* ---- S1 ---- */
+  #s1sub{margin-top:26px;font-size:36px;font-weight:300;text-align:center;
+    color:rgba(239,233,220,.72);opacity:0}
+  #chatStack{width:880px;margin-top:44px;display:flex;flex-direction:column;gap:20px}
+  .chatCard{display:flex;align-items:center;gap:20px;padding:24px 28px;border-radius:20px;
+    background:rgba(20,23,29,.95);border:2px solid rgba(201,164,92,.2);opacity:0;
+    will-change:transform,opacity}
+  .chatCard .dot{width:58px;height:58px;border-radius:50%;flex:0 0 auto;
+    background:linear-gradient(140deg,#2B2A26,#1C1A17);display:flex;align-items:center;justify-content:center}
+  .chatCard .dot svg{width:30px;height:30px;stroke:#E2C98F;fill:none;stroke-width:2}
+  .chatCard .ln{flex:1;text-align:left}
+  .chatCard .ln b{display:block;font-size:30px;font-weight:700}
+  .chatCard .ln span{font-size:23px;color:#E2C98F}
+  .chatCard .badge{width:52px;height:52px;border-radius:50%;flex:0 0 auto;
+    display:flex;align-items:center;justify-content:center;opacity:0;
+    background:rgba(181,72,47,.16);border:1.5px solid rgba(181,72,47,.62)}
+  .chatCard .badge svg{width:28px;height:28px;stroke:#B5482F;fill:none;stroke-width:2.4}
+  #s1foot{margin-top:30px;font-size:30px;font-weight:600;text-align:center;
+    color:#E0A08A;opacity:0}
+
+  /* ---- S3 ---- */
+  #mailCard{width:880px;margin-top:46px;background:rgba(20,23,29,.96);
+    border:2px solid rgba(201,164,92,.24);border-radius:24px;padding:18px 34px;opacity:0;
+    will-change:transform,opacity}
+  .mailRow{display:flex;align-items:center;gap:18px;padding:20px 0;
+    border-bottom:1px solid rgba(239,233,220,.08)}
+  .mailRow:last-child{border-bottom:0}
+  .mailRow .lbl{width:150px;flex:0 0 auto;font-family:'JetBrains Mono',monospace;
+    font-size:19px;letter-spacing:.12em;text-transform:uppercase;color:rgba(239,233,220,.42)}
+  .mailRow b{font-size:29px;font-weight:600}
+  #mailAddrRow{border:1.5px solid transparent;border-radius:14px;padding-left:16px;padding-right:16px}
+  #mailAddrRow b{color:#E0A08A}
+  #mailWarn{width:34px;height:34px;flex:0 0 auto;opacity:0;stroke:#B5482F;fill:none;stroke-width:2.4}
+  #s3foot{margin-top:30px;font-size:32px;font-weight:500;text-align:center;
+    color:rgba(239,233,220,.7);opacity:0}
+
+  /* ---- S4 ---- */
+  #linkCard{width:820px;margin-top:54px;position:relative;overflow:hidden;
+    background:rgba(20,23,29,.97);border:2px solid rgba(201,164,92,.3);border-radius:26px;
+    padding:38px 40px;opacity:0;will-change:transform,opacity}
+  #linkTop{font-family:'JetBrains Mono',monospace;font-size:23px;color:#E2C98F;
+    word-break:break-all;text-align:center}
+  #fakeBtn{margin-top:28px;height:96px;border-radius:16px;display:flex;align-items:center;
+    justify-content:center;font-size:32px;font-weight:800;color:#14171D;
+    background:linear-gradient(100deg,#C9A45C,#D8B877)}
+  #urgent{margin-top:26px;align-self:center;display:inline-flex;align-items:center;gap:12px;
+    padding:12px 26px;border-radius:999px;font-family:'JetBrains Mono',monospace;
+    font-size:21px;font-weight:700;letter-spacing:.1em;color:#E0A08A;
+    background:rgba(181,72,47,.14);border:1.5px solid rgba(181,72,47,.55);opacity:0;
+    width:max-content}
+  #strike{position:absolute;left:40px;right:40px;top:196px;height:9px;border-radius:6px;
+    background:#B5482F;box-shadow:0 0 24px rgba(181,72,47,.65);
+    transform:rotate(-9deg) scaleX(0);transform-origin:left center}
+  #s4foot{margin-top:30px;font-size:32px;font-weight:500;text-align:center;
+    color:rgba(239,233,220,.7);opacity:0}
+
+  /* ---- S5 ---- */
+  #callCard{width:820px;margin-top:48px;display:flex;flex-direction:column;gap:18px}
+  .bubble{max-width:82%;padding:24px 30px;border-radius:22px;font-size:29px;font-weight:500;
+    line-height:1.3;opacity:0;will-change:transform,opacity}
+  .bubble.left{align-self:flex-start;background:rgba(239,233,220,.09);
+    border:1.5px solid rgba(239,233,220,.18)}
+  .bubble.right{align-self:flex-end;background:rgba(46,140,134,.16);
+    border:1.5px solid rgba(46,140,134,.5);color:#8FD3CC}
+  #callCheck{margin-top:34px;display:flex;align-items:center;gap:16px;opacity:0;
+    font-size:30px;font-weight:700;color:#8FD3CC}
+  #callCheck svg{width:48px;height:48px;flex:0 0 auto}
+
+  /* ---- S6 ---- */
+  #stmt1{font-size:70px;font-weight:800;letter-spacing:.02em;text-align:center;opacity:0}
+  #stmt2{font-size:158px;font-weight:800;line-height:.94;letter-spacing:-.02em;text-align:center;
+    background:linear-gradient(100deg,#C9A45C,#2E8C86 58%,#D8B877);
+    -webkit-background-clip:text;background-clip:text;color:transparent;opacity:0}
+  #stmt3{font-size:52px;font-weight:600;margin-top:14px;text-align:center;opacity:0}
+  #s6body{margin-top:40px;font-size:36px;font-weight:300;line-height:1.4;text-align:center;
+    color:rgba(239,233,220,.7);opacity:0}
+
+  /* ---- S7 ---- */
+  #shareIcon{width:180px;height:180px;opacity:0}
+  #ctaTitle{font-size:92px;font-weight:800;margin-top:34px;letter-spacing:-.01em;opacity:0}
+  #ctaSub{font-size:37px;font-weight:400;margin-top:12px;color:rgba(239,233,220,.66);opacity:0}
+  #chao{font-size:72px;font-weight:800;margin-top:62px;color:#EFE9DC;opacity:0;
+    text-shadow:0 0 50px rgba(201,164,92,.45)}
+
+  /* ---- subtitulos y visualizador ---- */
+  #caption{position:absolute;left:70px;right:70px;bottom:168px;z-index:40;text-align:center;
+    font-size:48px;font-weight:700;line-height:1.26;will-change:opacity}
+  #caption .w{display:inline-block;margin:0 6px;color:rgba(239,233,220,.34)}
+  #caption .w.on{color:#C9A45C;text-shadow:0 0 22px rgba(201,164,92,.6);
+    transform:translateY(-3px) scale(1.06)}
+  #caption .w.done{color:#EFE9DC}
+  #viz{position:absolute;left:80px;right:80px;bottom:58px;height:78px;z-index:35;
+    display:flex;align-items:flex-end;gap:5px;opacity:.55}
+  .bar{flex:1;height:4px;border-radius:4px 4px 0 0;
+    background:linear-gradient(180deg,#C9A45C,#2E8C86)}
+
+  /* ---- progreso ---- */
+  #progress{position:absolute;left:0;bottom:0;width:100%;height:6px;z-index:45;
+    background:rgba(239,233,220,.08)}
+  #progressFill{height:100%;width:0;background:linear-gradient(90deg,#2E8C86,#C9A45C)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bgGrid"></div>
+  <div id="glow"></div>
+  <div id="brandmark">KORVUS</div>
+
+  <!-- S0: gancho -->
+  <section class="scene" id="s0">
+    <svg id="shieldCrack" viewBox="0 0 120 134" fill="none">
+      <path d="M60 4 112 24v34c0 32-24 54-52 64C32 112 8 90 8 58V24L60 4Z"
+            fill="rgba(181,72,47,.10)" stroke="#C9A45C" stroke-width="3"/>
+      <path d="M64 24 48 56l22 8-18 38" stroke="#B5482F" stroke-width="5"
+            stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="kicker">El error más común</div>
+    <h1 class="title">No es técnico.<br>Es de <span class="accent">confianza</span>.</h1>
+    <p class="body">Y casi todos caemos alguna vez.</p>
+  </section>
+
+  <!-- S1: suplantación -->
+  <section class="scene" id="s1">
+    <div class="kicker">Suplantación</div>
+    <h1 class="title" style="font-size:74px">Puede venir de<br><span class="accent">cualquiera</span>.</h1>
+    <div id="s1sub">Si viene de un conocido, parece seguro.</div>
+    <div id="chatStack">
+      <div class="chatCard" id="chatA">
+        <div class="dot"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+        <div class="ln"><b>Tu banco</b><span>Actualizá tus datos ahora</span></div>
+        <div class="badge"><svg viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17h.01"/></svg></div>
+      </div>
+      <div class="chatCard" id="chatB">
+        <div class="dot"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+        <div class="ln"><b>Empresa de envíos</b><span>Tu paquete está retenido</span></div>
+        <div class="badge"><svg viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17h.01"/></svg></div>
+      </div>
+      <div class="chatCard" id="chatC">
+        <div class="dot"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+        <div class="ln"><b>Un amigo</b><span>Che, mirá este link</span></div>
+        <div class="badge"><svg viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17h.01"/></svg></div>
+      </div>
+    </div>
+    <div id="s1foot">Copian el logo, el nombre y hasta el tono.</div>
+  </section>
+
+  <!-- S2: pregunta -->
+  <section class="scene" id="s2">
+    <div class="kicker">Antes de actuar</div>
+    <h1 class="title" id="s2title" style="font-size:124px">¿Qué<br><span class="accent">hacemos</span>?</h1>
+  </section>
+
+  <!-- S3: regla 1 -->
+  <section class="scene" id="s3">
+    <div class="kicker">Regla 01</div>
+    <h1 class="title" style="font-size:76px">Mirá el <span class="accent">remitente real</span>.</h1>
+    <div id="mailCard">
+      <div class="mailRow"><span class="lbl">De</span><b>Tu banco</b></div>
+      <div class="mailRow" id="mailAddrRow">
+        <span class="lbl">Dirección</span><b>soporte@banco-seguro.info</b>
+        <svg id="mailWarn" viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17h.01"/></svg>
+      </div>
+      <div class="mailRow"><span class="lbl">Asunto</span><b>Actualizá tus datos ya</b></div>
+    </div>
+    <div id="s3foot">No solo el nombre que aparece.</div>
+  </section>
+
+  <!-- S4: regla 2 -->
+  <section class="scene" id="s4">
+    <div class="kicker">Regla 02</div>
+    <h1 class="title" style="font-size:84px">No hagas <span class="accent">clic</span>.</h1>
+    <div id="linkCard">
+      <div id="linkTop">banco-seguro.info/verificar</div>
+      <div id="fakeBtn">Verificar cuenta</div>
+      <div id="urgent">⚠ DATOS URGENTES</div>
+      <div id="strike"></div>
+    </div>
+    <div id="s4foot">Si te piden datos urgentes, frená.</div>
+  </section>
+
+  <!-- S5: regla 3 -->
+  <section class="scene" id="s5">
+    <div class="kicker">Regla 03</div>
+    <h1 class="title" style="font-size:74px">Preguntá por<br><span class="accent">otro canal</span>.</h1>
+    <div id="callCard">
+      <div class="bubble left" id="bubA">Che, ¿vos me mandaste este link?</div>
+      <div class="bubble right" id="bubB">No, no fui yo. No lo abras.</div>
+    </div>
+    <div id="callCheck">
+      <svg viewBox="0 0 120 134" fill="none">
+        <path d="M60 4 112 24v34c0 32-24 54-52 64C32 112 8 90 8 58V24L60 4Z"
+              fill="rgba(46,140,134,.14)" stroke="#6FBDB6" stroke-width="3"/>
+        <path d="M34 64l18 18 34-38" stroke="#6FBDB6" stroke-width="8"
+              stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Confirmado por otro canal
+    </div>
+  </section>
+
+  <!-- S6: declaración -->
+  <section class="scene" id="s6">
+    <div id="stmt1">LA DESCONFIANZA</div>
+    <div id="stmt2">sana</div>
+    <div id="stmt3">es tu mejor herramienta.</div>
+    <p id="s6body">No es vivir con miedo.<br>Es pensar dos veces antes de hacer clic.</p>
+  </section>
+
+  <!-- S7: cierre -->
+  <section class="scene" id="s7">
+    <svg id="shareIcon" viewBox="0 0 24 24" fill="none" stroke="#C9A45C" stroke-width="1.5">
+      <path d="M12 2v13"/><path d="M7 7l5-5 5 5"/>
+      <path d="M5 12v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8" stroke="#2E8C86"/>
+    </svg>
+    <div id="ctaTitle">Compartilo.</div>
+    <div id="ctaSub">Con alguien que lo necesite.</div>
+    <div id="chao">Nos vemos.</div>
+  </section>
+
+  <div id="vignette"></div>
+  <div id="caption"></div>
+  <div id="viz"></div>
+  <div id="progress"><div id="progressFill"></div></div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+const seg = (t, a, b) => clamp01((t - a) / (b - a));
+const easeOutCubic = (p) => 1 - Math.pow(1 - p, 3);
+const easeInOutCubic = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+const easeOutBack = (p, s = 1.7) => 1 + (s + 1) * Math.pow(p - 1, 3) + s * Math.pow(p - 1, 2);
+const fadeIn = (t, a, b) => easeOutCubic(seg(t, a, b));
+const fadeOut = (t, a, b) => 1 - easeOutCubic(seg(t, a, b));
+
+function showScene(el, t, a, b) {
+  const i = easeOutCubic(seg(t, a, a + 0.28));
+  const o = 1 - easeInOutCubic(seg(t, b - 0.28, b));
+  el.style.opacity = String(i * o);
+  el.style.transform = `translateY(${(1 - i) * 34 - (1 - o) * 34}px)`;
+}
+
+const S = { t: 0, dur: 44.968, env: [], words: [], chunks: [], ci: -1, spans: [], bars: [] };
+
+// Correcciones de voseo: Whisper normaliza a "verificar/pregunta".
+const FIX = { verificar: 'verificá', pregunta: 'preguntá' };
+
+function buildChunks() {
+  const ws = S.words.map((w) => ({ ...w, word: FIX[w.word.toLowerCase()] || w.word }));
+  S.words = ws;
+  const chunks = [];
+  let cur = [];
+  const push = () => { if (cur.length) { chunks.push(cur); cur = []; } };
+  for (const w of ws) {
+    if (cur.length) {
+      const txt = cur.map((x) => x.word).join(' ');
+      const gap = w.start - cur[cur.length - 1].end;
+      if (txt.length + 1 + w.word.length > 24 || cur.length >= 4 || gap > 0.45) push();
+    }
+    cur.push(w);
+    if (/[.!?]$/.test(w.word)) push();
+  }
+  push();
+  chunks.forEach((c) => { c.start = c[0].start; c.end = c[c.length - 1].end + 0.12; });
+  S.chunks = chunks;
+}
+
+function buildViz() {
+  const viz = $('viz');
+  for (let i = 0; i < 56; i++) {
+    const b = document.createElement('div');
+    b.className = 'bar';
+    viz.appendChild(b);
+    S.bars.push(b);
+  }
+}
+
+function renderChunk(c) {
+  const cap = $('caption');
+  cap.innerHTML = '';
+  S.spans = c.map((w) => {
+    const s = document.createElement('span');
+    s.className = 'w';
+    s.textContent = w.word;
+    cap.appendChild(s);
+    return s;
+  });
+}
+
+// Fronteras de escena (segundos reales del audio).
+const B = [0, 7.45, 19.05, 20.60, 25.15, 29.25, 33.40, 40.35];
+
+function seek(t) {
+  S.t = t;
+  t = Math.max(0, Math.min(S.dur, t));
+
+  // fondo
+  $('bgGrid').style.transform = `translateY(${((t * 10) % 72) - 80}px)`;
+  const envNow = S.env[Math.round(t * 30)] || 0;
+  $('glow').style.opacity = String(0.32 + 0.48 * envNow);
+
+  // escenas con cruce suave
+  for (let i = 0; i < 8; i++) {
+    const a = i === 0 ? -0.3 : B[i] - 0.14;
+    const b = i === 7 ? S.dur : B[i + 1] + 0.14;
+    showScene($('s' + i), t, a, b);
+  }
+
+  // S0
+  const p0 = easeOutCubic(seg(t, 0.1, 0.7));
+  $('shieldCrack').style.opacity = String(p0);
+  $('shieldCrack').style.transform = `scale(${0.92 + 0.08 * p0}) rotate(${Math.sin(t * 1.6) * 1.2}deg)`;
+
+  // S1
+  $('s1sub').style.opacity = String(fadeIn(t, 8.05, 8.5) * fadeOut(t, 12.15, 12.5));
+  const cardT = [12.35, 13.25, 14.15];
+  ['chatA', 'chatB', 'chatC'].forEach((id, k) => {
+    const p = clamp01(seg(t, cardT[k], cardT[k] + 0.5));
+    const e = easeOutBack(p);
+    const el = $(id);
+    el.style.opacity = String(clamp01(p * 1.5));
+    el.style.transform = `translateY(${(1 - e) * 40}px) scale(${0.94 + 0.06 * e})`;
+    const badge = el.querySelector('.badge');
+    const bp = clamp01(seg(t, 16.35 + k * 0.35, 16.75 + k * 0.35));
+    badge.style.opacity = String(bp);
+    badge.style.transform = `scale(${0.6 + 0.4 * easeOutBack(bp)})`;
+  });
+  $('s1foot').style.opacity = String(fadeIn(t, 16.2, 16.6));
+
+  // S2
+  const q = easeOutBack(clamp01(seg(t, 19.2, 19.7)));
+  $('s2title').style.transform = `scale(${0.9 + 0.1 * q})`;
+
+  // S3
+  const p3 = clamp01(seg(t, 21.0, 21.5));
+  const e3 = easeOutBack(p3);
+  $('mailCard').style.opacity = String(clamp01(p3 * 1.5));
+  $('mailCard').style.transform = `translateY(${(1 - e3) * 40}px)`;
+  const dp = seg(t, 22.4, 22.8);
+  $('mailAddrRow').style.background = `rgba(181,72,47,${0.10 + 0.10 * dp})`;
+  $('mailAddrRow').style.borderColor = `rgba(181,72,47,${0.2 + 0.5 * dp})`;
+  $('mailWarn').style.opacity = String(dp);
+  $('s3foot').style.opacity = String(fadeIn(t, 24.0, 24.4));
+
+  // S4
+  const p4 = clamp01(seg(t, 25.7, 26.2));
+  const e4 = easeOutBack(p4);
+  $('linkCard').style.opacity = String(clamp01(p4 * 1.5));
+  $('linkCard').style.transform = `translateY(${(1 - e4) * 40}px)`;
+  const up = clamp01(seg(t, 27.9, 28.3));
+  $('urgent').style.opacity = String(up);
+  $('urgent').style.transform = `scale(${0.8 + 0.2 * easeOutBack(up)})`;
+  $('strike').style.transform = `rotate(-9deg) scaleX(${easeOutCubic(seg(t, 28.45, 28.95))})`;
+  $('s4foot').style.opacity = String(fadeIn(t, 28.4, 28.8));
+
+  // S5
+  const p5 = clamp01(seg(t, 29.7, 30.2));
+  const e5 = easeOutBack(p5);
+  $('callCard').style.opacity = String(clamp01(p5 * 1.5));
+  $('callCard').style.transform = `translateY(${(1 - e5) * 40}px)`;
+  const pa = clamp01(seg(t, 30.3, 30.7));
+  $('bubA').style.opacity = String(clamp01(pa * 1.5));
+  $('bubA').style.transform = `translateY(${(1 - easeOutBack(pa)) * 24}px)`;
+  const pb = clamp01(seg(t, 31.25, 31.65));
+  $('bubB').style.opacity = String(clamp01(pb * 1.5));
+  $('bubB').style.transform = `translateY(${(1 - easeOutBack(pb)) * 24}px)`;
+  const pc = clamp01(seg(t, 32.35, 32.75));
+  $('callCheck').style.opacity = String(pc);
+  $('callCheck').style.transform = `scale(${0.7 + 0.3 * easeOutBack(pc)})`;
+
+  // S6
+  ['stmt1', 'stmt2', 'stmt3'].forEach((id, k) => {
+    const p = clamp01(seg(t, 33.75 + k * 0.45, 34.15 + k * 0.45));
+    const e = easeOutBack(p);
+    const el = $(id);
+    el.style.opacity = String(clamp01(p * 1.4));
+    el.style.transform = `translateY(${(1 - e) * 50}px) scale(${0.94 + 0.06 * e})`;
+  });
+  $('s6body').style.opacity = String(fadeIn(t, 36.3, 36.8));
+
+  // S7
+  const ps = clamp01(seg(t, 40.65, 41.05));
+  $('shareIcon').style.opacity = String(clamp01(ps * 1.5));
+  $('shareIcon').style.transform = `scale(${0.7 + 0.3 * easeOutBack(ps)})`;
+  $('ctaTitle').style.opacity = String(clamp01(seg(t, 41.0, 41.4) * 1.5));
+  $('ctaSub').style.opacity = String(clamp01(seg(t, 41.4, 41.8) * 1.5));
+  $('chao').style.opacity = String(clamp01(seg(t, 43.95, 44.35) * 1.5));
+
+  // subtitulos (solo hasta el cierre, para no duplicar el texto grande)
+  if (t < 33.4) {
+    let ci = -1;
+    for (let k = 0; k < S.chunks.length; k++) {
+      const c = S.chunks[k];
+      if (t >= c.start - 0.04 && t <= c.end) { ci = k; break; }
+    }
+    if (ci !== S.ci) {
+      S.ci = ci;
+      if (ci >= 0) renderChunk(S.chunks[ci]);
+      else { $('caption').innerHTML = ''; S.spans = []; }
+    }
+    if (ci >= 0) {
+      $('caption').style.opacity = '1';
+      S.chunks[ci].forEach((w, i) => {
+        const sp = S.spans[i];
+        if (!sp) return;
+        sp.className = t >= w.end ? 'w done' : (t >= w.start ? 'w on' : 'w');
+      });
+    } else {
+      $('caption').style.opacity = '0';
+    }
+  } else {
+    $('caption').style.opacity = '0';
+  }
+
+  // visualizador
+  const fi = Math.round(t * 30);
+  S.bars.forEach((b, i) => {
+    const idx = fi - (S.bars.length - 1 - i);
+    const v = idx >= 0 && idx < S.env.length ? S.env[idx] : 0;
+    b.style.height = `${4 + 72 * Math.pow(v, 0.8)}px`;
+    b.style.opacity = String(0.25 + 0.65 * v);
+  });
+
+  $('progressFill').style.width = `${(t / S.dur) * 100}%`;
+}
+
+window.seek = seek;
+
+window.ready = (async () => {
+  await document.fonts.ready;
+  buildViz();
+  try {
+    const a = await (await fetch('analysis.json')).json();
+    S.dur = a.duration;
+    S.env = a.envelope || [];
+    S.words = a.words || [];
+  } catch (e) {
+    console.warn('Sin analysis.json: usando duración de prueba.', e);
+  }
+  buildChunks();
+  seek(0);
+  return true;
+})();
+</script>
+</body>
+</html>
