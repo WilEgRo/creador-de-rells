@@ -1,0 +1,55 @@
+# Manifiesto de produccion del video 01.
+# make.mjs lo lee para saber como renderizar. Se puede editar a mano.
+# Las escenas son solo documentacion/planificacion; el timing real vive en comp.html
+# y la duracion real sale de analysis.json.
+
+id: video-01-ciberseguridad
+titulo: Ciberseguridad para principiantes
+salida: Ciberseguridad-v4.mp4
+
+video:
+  fps: 30
+  ancho: 1080
+  alto: 1920
+
+render:
+  workers: 3
+  chrome: C:\Program Files\Google\Chrome\Application\chrome.exe
+
+audio:
+  voz: audio.wav
+  musica: music.wav
+  mezcla: mix_norm.wav
+  volumen_musica: 0.16
+  loudness: -14
+  true_peak: -1
+  lra: 11
+
+encode:
+  codec: h264_amf
+  calidad_qvbr: 24
+  gop: 60
+  audio_bitrate: 192k
+
+escenas:
+  - inicio: 0
+    fin: 4.15
+    nota: Gancho
+  - inicio: 4.15
+    fin: 5.85
+    nota: Transicion
+  - inicio: 5.85
+    fin: 11.2
+    nota: HTTPS no es seguridad
+  - inicio: 11.2
+    fin: 15.1
+    nota: URL a mano
+  - inicio: 15.1
+    fin: 18.9
+    nota: Contrasenas
+  - inicio: 18.9
+    fin: 22.55
+    nota: Reglas
+  - inicio: 22.55
+    fin: 25.734
+    nota: Cierre

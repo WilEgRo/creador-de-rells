@@ -1,0 +1,42 @@
+# Manifiesto de produccion — plantilla.
+# Copia esta carpeta para un video nuevo y edita estos valores.
+# La duracion real sale de analysis.json; las escenas son orientativas.
+
+id: video-02-tema
+titulo: Tema del proximo video
+salida: tema-v1.mp4
+
+video:
+  fps: 30
+  ancho: 1080
+  alto: 1920
+
+render:
+  workers: 3
+  chrome: C:\Program Files\Google\Chrome\Application\chrome.exe
+
+audio:
+  voz: audio.wav
+  musica: music.wav
+  mezcla: mix_norm.wav
+  volumen_musica: 0.16
+  loudness: -14
+  true_peak: -1
+  lra: 11
+
+encode:
+  codec: h264_amf
+  calidad_qvbr: 24
+  gop: 60
+  audio_bitrate: 192k
+
+escenas:
+  - inicio: 0
+    fin: 4
+    nota: Gancho
+  - inicio: 4
+    fin: 12
+    nota: Desarrollo
+  - inicio: 12
+    fin: 18
+    nota: Cierre
