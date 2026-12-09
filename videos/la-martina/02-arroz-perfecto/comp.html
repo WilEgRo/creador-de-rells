@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>La Martina — El arroz perfecto</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="fonts/brand-fonts.css">
+<style>
+  :root{
+    --rojo:#E30613; --negro:#111111; --blanco:#FFFFFF;
+    --crema:#FFF6F0; --gris:#555555;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:var(--blanco)}
+  #stage{position:relative;width:1080px;height:1920px;overflow:hidden;
+    font-family:'Outfit',sans-serif;color:var(--negro);
+    background:radial-gradient(ellipse at 50% 18%,#FFF0F0 0%,#FFFFFF 45%,#FFF6F0 100%)}
+
+  #bg{position:absolute;inset:-40px;z-index:0;pointer-events:none;
+    background:radial-gradient(circle at 50% 20%,rgba(227,6,19,.12),rgba(227,6,19,0) 55%)}
+  #franja{position:absolute;left:0;top:0;width:100%;height:14px;z-index:15;background:var(--rojo)}
+
+  /* Puerta que se abre al inicio: dos paneles rojos que se separan con seek(t). */
+  #doorL,#doorR{position:absolute;top:0;bottom:0;width:51%;z-index:30;background:var(--rojo)}
+  #doorL{left:0}
+  #doorR{right:0}
+  #doorL .manija,#doorR .manija{position:absolute;top:50%;width:22px;height:130px;
+    border-radius:11px;background:var(--blanco)}
+  #doorL .manija{right:34px}
+  #doorR .manija{left:34px}
+
+  /* Logo que entra como escudo: escala + opacidad con seek(t). */
+  #brandmark{position:absolute;top:56px;left:0;width:100%;text-align:center;z-index:15}
+  #brandmark img{height:280px;width:auto;max-width:820px;object-fit:contain}
+  #brandmark .slogan{font-family:'Outfit',sans-serif;font-size:30px;font-weight:600;
+    letter-spacing:.14em;color:var(--negro);text-transform:uppercase;margin-top:4px}
+
+  .scene{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;padding:0 96px;opacity:0;
+    will-change:opacity,transform}
+  .kicker{font-family:'JetBrains Mono',monospace;font-size:23px;font-weight:600;
+    letter-spacing:.3em;text-transform:uppercase;color:var(--rojo);margin-bottom:36px}
+  .title{font-family:'Playfair Display',serif;font-weight:800;font-size:88px;
+    line-height:1.05;text-align:center;letter-spacing:-.01em;color:var(--negro)}
+  .title .accent{color:var(--rojo)}
+  .title .w{display:inline-block;will-change:opacity,transform}
+  .body{font-size:40px;line-height:1.36;font-weight:300;text-align:center;
+    margin-top:34px;max-width:860px;color:var(--gris)}
+  .body b{font-weight:600;color:var(--negro)}
+  .rule{width:96px;height:4px;border-radius:2px;margin-top:44px;background:var(--rojo)}
+
+  /* Paso 1, 2, 3: número grande que aparece con un pop. */
+  .paso{font-family:'Playfair Display',serif;font-weight:800;font-size:150px;
+    line-height:1;color:var(--rojo);margin-bottom:18px}
+
+  /* Vapor de la olla: sube y se desvanece, función pura de t. */
+  #vapor{position:absolute;left:0;bottom:340px;width:100%;height:160px;z-index:12;
+    display:flex;align-items:flex-end;justify-content:center;gap:70px;pointer-events:none}
+  #vapor .humo{width:16px;height:90px;border-radius:8px;background:rgba(227,6,19,.35)}
+
+  #viz{position:absolute;left:0;bottom:150px;width:100%;height:120px;z-index:12;
+    display:flex;align-items:flex-end;justify-content:center;gap:9px}
+  #viz .bar{width:10px;height:3px;border-radius:6px;background:var(--rojo);opacity:.4}
+
+  #progress{position:absolute;left:0;bottom:0;width:100%;height:6px;z-index:18;
+    background:rgba(17,17,17,.08)}
+  #progressFill{height:100%;width:0;background:var(--rojo)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div>
+  <div id="franja"></div>
+  <div id="brandmark"><img id="logoImg" src="logo.jpg" alt="La Martina"><div class="slogan">Amor por la Cocina</div></div>
+
+  <section class="scene" id="s0">
+    <div class="kicker">Tip de cocina</div>
+    <h1 class="title"><span class="w">¿Tu</span> <span class="w">arroz</span> <span class="w">siempre</span> <span class="w">se</span> <span class="w accent">pega?</span></h1>
+    <p class="body">Tranquilo, <b>no eres tú</b>, es la técnica.</p>
+  </section>
+
+  <section class="scene" id="s1">
+    <div class="paso">1</div>
+    <div class="kicker">Paso uno</div>
+    <h1 class="title"><span class="w">Lava</span> <span class="w">el</span> <span class="w accent">arroz</span></h1>
+    <p class="body">Hasta que el agua salga <b>clara</b>.</p>
+  </section>
+
+  <section class="scene" id="s2">
+    <div class="paso">2</div>
+    <div class="kicker">Paso dos</div>
+    <h1 class="title"><span class="w">Una</span> <span class="w">taza</span> <span class="w">de</span> <span class="w">arroz,</span> <span class="w accent">dos</span> <span class="w accent">de</span> <span class="w accent">agua.</span></h1>
+    <p class="body">Ni una gota más.</p>
+  </section>
+
+  <section class="scene" id="s3">
+    <div class="paso">3</div>
+    <div class="kicker">Paso tres</div>
+    <h1 class="title"><span class="w">No</span> <span class="w">lo</span> <span class="w accent">muevas.</span></h1>
+    <p class="body">Déjalo tapado, <b>diez minutos</b>, y listo.</p>
+  </section>
+
+  <section class="scene" id="s4">
+    <div class="kicker">La Martina</div>
+    <h1 class="title"><span class="w">Arroz</span> <span class="w">suelto</span> <span class="w">y</span> <span class="w accent">perfecto.</span></h1>
+    <p class="body">Síguenos para más <b>tips de cocina</b>.</p>
+    <div class="rule"></div>
+  </section>
+
+  <div id="vapor"><div class="humo"></div><div class="humo"></div><div class="humo"></div></div>
+  <div id="viz"></div>
+  <div id="progress"><div id="progressFill"></div></div>
+  <div id="doorL"><div class="manija"></div></div>
+  <div id="doorR"><div class="manija"></div></div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+const seg = (t, a, b) => clamp01((t - a) / (b - a));
+const easeOutCubic = (p) => 1 - Math.pow(1 - p, 3);
+const easeInOutCubic = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+const easeOutBack = (p) => { const c = 1.70158; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); };
+
+const S = { t: 0, dur: 30, env: [], bars: [], scenes: [] };
+
+// Reparto de escenas por fracción de la duración total.
+const PARTS = [
+  ['s0', 0.00, 0.20],
+  ['s1', 0.20, 0.44],
+  ['s2', 0.44, 0.68],
+  ['s3', 0.68, 0.88],
+  ['s4', 0.88, 1.00],
+];
+
+function buildViz() {
+  const viz = $('viz');
+  for (let i = 0; i < 48; i++) {
+    const b = document.createElement('div');
+    b.className = 'bar';
+    viz.appendChild(b);
+    S.bars.push(b);
+  }
+  S.scenes = PARTS.map(([id, a, b]) => ({
+    id, a, b, el: $(id),
+    words: Array.from($(id).querySelectorAll('.title .w')),
+    paso: $(id).querySelector('.paso'),
+  }));
+}
+
+function seek(t) {
+  t = clamp(t, 0, S.dur);
+  S.t = t;
+
+  // Movimiento de cámara lento: el fondo respira con t.
+  const zoom = 1 + 0.05 * (t / S.dur);
+  $('bg').style.transform = `scale(${zoom})`;
+
+  // Puerta que se abre en los primeros 1.2 s.
+  const door = easeInOutCubic(seg(t, 0, 1.2));
+  $('doorL').style.transform = `translateX(${-110 * door}%)`;
+  $('doorR').style.transform = `translateX(${110 * door}%)`;
+  $('doorL').style.opacity = String(1 - seg(t, 1.0, 1.3));
+  $('doorR').style.opacity = String(1 - seg(t, 1.0, 1.3));
+
+  // Logo que entra como escudo: escala + opacidad al inicio.
+  const logoIn = easeOutBack(seg(t, 0.3, 1.1));
+  $('logoImg').style.transform = `scale(${0.7 + 0.3 * logoIn})`;
+  $('logoImg').style.opacity = String(seg(t, 0.3, 0.8));
+
+  PARTS.forEach(([id, a, b], k) => {
+    const A = a * S.dur, B = b * S.dur;
+    const inn = k === 0 ? 1 : easeOutCubic(seg(t, A, A + 0.45));
+    const out = 1 - easeInOutCubic(seg(t, B - 0.40, B));
+    const sc = S.scenes[k];
+    sc.el.style.opacity = String(inn * out);
+    sc.el.style.transform = `translateY(${(1 - inn) * 36}px)`;
+    // Palabras del título aparecen una por una.
+    sc.words.forEach((w, i) => {
+      const wt = A + 0.15 + i * 0.28;
+      const wo = seg(t, wt, wt + 0.25);
+      w.style.opacity = String(wo);
+      w.style.transform = `translateY(${(1 - wo) * 22}px)`;
+    });
+    // Número del paso con pop.
+    if (sc.paso) {
+      const pp = easeOutBack(seg(t, A + 0.05, A + 0.6));
+      sc.paso.style.transform = `scale(${Math.max(0.01, pp)})`;
+      sc.paso.style.opacity = String(seg(t, A + 0.05, A + 0.3));
+    }
+  });
+
+  // Vapor: sube y se desvanece, ciclo determinista con t.
+  document.querySelectorAll('#vapor .humo').forEach((h, i) => {
+    const p = (t * 0.45 + i * 0.33) % 1;
+    h.style.transform = `translateY(${-70 * p}px) scaleY(${1 + p * 0.6})`;
+    h.style.opacity = String(0.5 * (1 - p));
+  });
+
+  const fi = Math.round(t * 30);
+  S.bars.forEach((b, i) => {
+    const idx = fi - (S.bars.length - 1 - i);
+    const v = idx >= 0 && idx < S.env.length ? S.env[idx] : 0;
+    b.style.height = `${3 + 84 * Math.pow(v, 0.85)}px`;
+    b.style.opacity = String(0.30 + 0.60 * v);
+  });
+
+  $('progressFill').style.width = `${(t / S.dur) * 100}%`;
+}
+
+window.seek = seek;
+
+window.ready = (async () => {
+  await document.fonts.ready;
+  buildViz();
+  try {
+    const a = await (await fetch('analysis.json')).json();
+    S.dur = a.duration;
+    S.env = a.envelope || [];
+  } catch (e) {
+    console.warn('Sin analysis.json: usando duración de prueba. Ejecuta analyze.py.', e);
+  }
+  seek(0);
+  return true;
+})();
+</script>
+</body>
+</html>

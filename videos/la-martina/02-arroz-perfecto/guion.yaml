@@ -1,0 +1,56 @@
+# Manifiesto de produccion — La Martina, video 02: El arroz perfecto.
+# Tip de cocina, 24.8 s. La duracion real sale de analysis.json.
+
+id: la-martina-02-arroz-perfecto
+titulo: La Martina — El arroz perfecto
+salida: La-Martina-Arroz-Perfecto-v1.mp4
+
+video:
+  fps: 30
+  ancho: 1080
+  alto: 1920
+
+render:
+  workers: 3
+  chrome: C:\Program Files\Google\Chrome\Application\chrome.exe
+
+audio:
+  voz: audio.wav
+  musica: music.wav
+  mezcla: mix_norm.wav
+  volumen_musica: 0.16
+  loudness: -14
+  true_peak: -1
+  lra: 11
+
+encode:
+  codec: h264_amf
+  calidad_qvbr: 24
+  gop: 60
+  audio_bitrate: 192k
+
+# Narración (24.8 s):
+# ¿Tu arroz siempre se pega? Tranquilo, no eres tú, es la técnica.
+# Primero, lava el arroz hasta que el agua salga clara.
+# Segundo, una taza de arroz, dos de agua, ni una gota más.
+# Y tercero, no lo muevas mientras se cocina.
+# Déjalo tapado, diez minutos, y listo.
+# Arroz suelto y perfecto, como en La Martina.
+# Síguenos para más tips de cocina.
+
+escenas:
+  - inicio: 0
+    fin: 5
+    nota: Gancho — ¿Tu arroz siempre se pega? (puerta que se abre)
+  - inicio: 5
+    fin: 11
+    nota: Paso 1 — Lava el arroz
+  - inicio: 11
+    fin: 17
+    nota: Paso 2 — Una taza de arroz, dos de agua
+  - inicio: 17
+    fin: 22
+    nota: Paso 3 — No lo muevas
+  - inicio: 22
+    fin: 24.8
+    nota: Cierre — Arroz suelto y perfecto
