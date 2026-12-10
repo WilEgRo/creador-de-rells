@@ -58,6 +58,18 @@
     display:flex;align-items:flex-end;justify-content:center;gap:70px;pointer-events:none}
   #vapor .humo{width:16px;height:90px;border-radius:8px;background:rgba(227,6,19,.35)}
 
+  /* Fotos reales por escena (foto-01.jpg, foto-02.jpg...). Si no existe, se oculta sola. */
+  .foto{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+  .foto img{width:100%;height:100%;object-fit:cover;opacity:.32}
+  .foto::after{content:'';position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(255,246,240,.55) 55%,rgba(255,255,255,.88))}
+
+  /* Karaoke perfecto: usa los tiempos reales de Whisper (analysis.json). */
+  #karaoke{position:absolute;left:0;bottom:290px;width:100%;z-index:14;text-align:center;
+    font-size:42px;font-weight:600;color:var(--negro);padding:0 80px;line-height:1.3}
+  #karaoke .kw{color:var(--rojo)}
+  #karaoke .pasada{color:#999999}
+
   #viz{position:absolute;left:0;bottom:150px;width:100%;height:120px;z-index:12;
     display:flex;align-items:flex-end;justify-content:center;gap:9px}
   #viz .bar{width:10px;height:3px;border-radius:6px;background:var(--rojo);opacity:.4}
@@ -72,6 +84,12 @@
   <div id="bg"></div>
   <div id="franja"></div>
   <div id="brandmark"><img id="logoImg" src="logo.jpg" alt="La Martina"><div class="slogan">Amor por la Cocina</div></div>
+
+  <div class="foto" id="f0"><img src="foto-01.jpg" alt="" onerror="this.parentNode.style.display='none'"></div>
+  <div class="foto" id="f1"><img src="foto-02.jpg" alt="" onerror="this.parentNode.style.display='none'"></div>
+  <div class="foto" id="f2"><img src="foto-03.jpg" alt="" onerror="this.parentNode.style.display='none'"></div>
+  <div class="foto" id="f3"><img src="foto-04.jpg" alt="" onerror="this.parentNode.style.display='none'"></div>
+  <div class="foto" id="f4"><img src="foto-05.jpg" alt="" onerror="this.parentNode.style.display='none'"></div>
 
   <section class="scene" id="s0">
     <div class="kicker">Tip de cocina</div>
@@ -107,6 +125,7 @@
     <div class="rule"></div>
   </section>
 
+  <div id="karaoke"></div>
   <div id="vapor"><div class="humo"></div><div class="humo"></div><div class="humo"></div></div>
   <div id="viz"></div>
   <div id="progress"><div id="progressFill"></div></div>
@@ -123,7 +142,7 @@ const easeOutCubic = (p) => 1 - Math.pow(1 - p, 3);
 const easeInOutCubic = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
 const easeOutBack = (p) => { const c = 1.70158; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); };
 
-const S = { t: 0, dur: 30, env: [], bars: [], scenes: [] };
+const S = { t: 0, dur: 30, env: [], bars: [], scenes: [], words: [], kwIdx: -1 };
 
 // Reparto de escenas por fracción de la duración total.
 const PARTS = [
@@ -147,6 +166,15 @@ function buildViz() {
     words: Array.from($(id).querySelectorAll('.title .w')),
     paso: $(id).querySelector('.paso'),
   }));
+  // Mapear cada palabra del título a su palabra real de Whisper (por texto, en orden).
+  const norm = (s) => s.toLowerCase().replace(/[¿?¡!.,]/g, '').trim();
+  let wi = 0;
+  S.scenes.forEach((sc) => {
+    sc.words.forEach((w) => {
+      while (wi < S.words.length && norm(S.words[wi].word || S.words[wi].text || '') !== norm(w.textContent)) wi++;
+      if (wi < S.words.length) { w._start = S.words[wi].start; w._end = S.words[wi].end; wi++; }
+    });
+  });
 }
 
 function seek(t) {
@@ -176,13 +204,22 @@ function seek(t) {
     const sc = S.scenes[k];
     sc.el.style.opacity = String(inn * out);
     sc.el.style.transform = `translateY(${(1 - inn) * 36}px)`;
-    // Palabras del título aparecen una por una.
+    // Palabras del título: con el tiempo real de Whisper si existe, si no, estimado.
     sc.words.forEach((w, i) => {
-      const wt = A + 0.15 + i * 0.28;
-      const wo = seg(t, wt, wt + 0.25);
+      const wt = (w._start !== undefined) ? w._start : A + 0.15 + i * 0.28;
+      const wo = seg(t, wt, wt + 0.18);
       w.style.opacity = String(wo);
       w.style.transform = `translateY(${(1 - wo) * 22}px)`;
+      w.style.color = (w._end !== undefined && t >= w._start && t <= w._end + 0.15) ? 'var(--rojo)' : '';
     });
+    // Foto de la escena: Ken Burns + solo visible en su escena.
+    const foto = $('f' + k);
+    if (foto) {
+      const fp = seg(t, A, B);
+      foto.style.opacity = String(inn * out);
+      const img = foto.querySelector('img');
+      if (img) img.style.transform = `scale(${1.18 - 0.10 * fp}) translateX(${(fp - 0.5) * -30}px)`;
+    }
     // Número del paso con pop.
     if (sc.paso) {
       const pp = easeOutBack(seg(t, A + 0.05, A + 0.6));
@@ -206,6 +243,26 @@ function seek(t) {
     b.style.opacity = String(0.30 + 0.60 * v);
   });
 
+  // Karaoke perfecto con los tiempos de Whisper.
+  if (S.words.length) {
+    let idx = -1;
+    for (let i = 0; i < S.words.length; i++) {
+      if (t >= S.words[i].start && t <= S.words[i].end) { idx = i; break; }
+      if (S.words[i].end <= t) idx = i;
+    }
+    if (idx !== S.kwIdx && idx >= 0) {
+      S.kwIdx = idx;
+      const from = Math.max(0, idx - 2), to = Math.min(S.words.length, idx + 5);
+      let html = '';
+      for (let i = from; i < to; i++) {
+        const txt = S.words[i].word || S.words[i].text || '';
+        const cls = i === idx ? 'kw' : (i < idx ? 'pasada' : '');
+        html += `<span class="${cls}">${txt}</span> `;
+      }
+      $('karaoke').innerHTML = html;
+    }
+  }
+
   $('progressFill').style.width = `${(t / S.dur) * 100}%`;
 }
 
@@ -218,8 +275,20 @@ window.ready = (async () => {
     const a = await (await fetch('analysis.json')).json();
     S.dur = a.duration;
     S.env = a.envelope || [];
+    S.words = a.words || [];
   } catch (e) {
     console.warn('Sin analysis.json: usando duración de prueba. Ejecuta analyze.py.', e);
+  }
+  // Re-mapear títulos ahora que ya tenemos las palabras reales.
+  if (S.words.length) {
+    const norm2 = (s) => s.toLowerCase().replace(/[¿?¡!.,]/g, '').trim();
+    let wi2 = 0;
+    S.scenes.forEach((sc) => {
+      sc.words.forEach((w) => {
+        while (wi2 < S.words.length && norm2(S.words[wi2].word || S.words[wi2].text || '') !== norm2(w.textContent)) wi2++;
+        if (wi2 < S.words.length) { w._start = S.words[wi2].start; w._end = S.words[wi2].end; wi2++; }
+      });
+    });
   }
   seek(0);
   return true;

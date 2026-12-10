@@ -6,7 +6,12 @@ Tip de cocina, 24.8 segundos. Tres pasos para que el arroz no se pegue.
 
 - Puerta roja que se abre al inicio, como en el video Korvus.
 - Logo que entra como escudo: escala + opacidad.
-- Palabras del título que aparecen una por una.
+- Karaoke perfecto: las palabras se iluminan en rojo con los tiempos
+  reales de Whisper (`analysis.json`), no con tiempos estimados.
+- Fotos por escena: `foto-01.jpg` (gancho), `foto-02.jpg` (paso 1),
+  `foto-03.jpg` (paso 2), `foto-04.jpg` (paso 3), `foto-05.jpg` (cierre).
+  Con Ken Burns (zoom lento). Si una foto no está, esa escena sigue
+  con fondo blanco, no falla.
 - Números 1, 2 y 3 con pop.
 - Vapor subiendo y movimiento de cámara lento.
 
